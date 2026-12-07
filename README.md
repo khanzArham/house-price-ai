@@ -34,7 +34,8 @@ house-price-ai/
 │   └── nn.py                         neural network (from scratch): backprop, momentum, L2, early stopping
 ├── notebooks/
 │   ├── 01_classical_ml.ipynb         ID3 + Naive Bayes + SVM, comparison, saves the models
-│   └── 02_neural_network.ipynb       neural network (from scratch + Keras) vs baselines and classical models
+│   ├── 02_neural_network.ipynb       neural network (from scratch + Keras) vs baselines and classical models
+│   └── 03_error_analysis.ipynb       where the models go wrong, bias checks, sanity checks, honest price range
 ├── models/                           trained models used by the app
 ├── figures/                          charts produced by the notebooks
 ├── app/                              Streamlit web app
@@ -87,7 +88,7 @@ Settings of every model were chosen on the validation set; the test set was used
 
 - [x] Shared data pipeline and classical ML models (ID3, Naive Bayes, SVM, SVR)
 - [x] Neural network (from scratch + Keras) and comparison
-- [ ] Error analysis and responsible-AI checks
+- [x] Error analysis and responsible-AI checks
 - [ ] Streamlit app and deployment
 
 ## Libraries

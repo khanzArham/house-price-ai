@@ -1,0 +1,233 @@
+{
+  "by_price_class": {
+    "Low": {
+      "houses": 107,
+      "Neural network MAE $": 12575.477,
+      "Neural network MAPE %": 12.932,
+      "Neural network bias %": 5.547,
+      "SVR MAE $": 13641.71,
+      "SVR MAPE %": 13.909,
+      "SVR bias %": 6.821,
+      "Linear regression MAE $": 13884.14,
+      "Linear regression MAPE %": 13.909,
+      "Linear regression bias %": 3.759
+    },
+    "Medium": {
+      "houses": 96,
+      "Neural network MAE $": 17597.942,
+      "Neural network MAPE %": 10.795,
+      "Neural network bias %": 1.693,
+      "SVR MAE $": 18181.036,
+      "SVR MAPE %": 11.09,
+      "SVR bias %": 3.768,
+      "Linear regression MAE $": 19205.87,
+      "Linear regression MAPE %": 11.721,
+      "Linear regression bias %": 2.871
+    },
+    "High": {
+      "houses": 86,
+      "Neural network MAE $": 24386.532,
+      "Neural network MAPE %": 8.982,
+      "Neural network bias %": -2.446,
+      "SVR MAE $": 26545.105,
+      "SVR MAPE %": 9.014,
+      "SVR bias %": -5.164,
+      "Linear regression MAE $": 25530.804,
+      "Linear regression MAPE %": 8.91,
+      "Linear regression bias %": -3.723
+    }
+  },
+  "by_price_band": {
+    "< $100k": {
+      "houses": 26,
+      "Neural network MAE $": 19597.897,
+      "Neural network MAPE %": 27.544,
+      "Neural network bias %": 23.266,
+      "SVR MAE $": 20032.936,
+      "SVR MAPE %": 28.508,
+      "SVR bias %": 23.954,
+      "Linear regression MAE $": 18872.979,
+      "Linear regression MAPE %": 26.749,
+      "Linear regression bias %": 19.19
+    },
+    "$100\u2013140k": {
+      "houses": 81,
+      "Neural network MAE $": 10321.367,
+      "Neural network MAPE %": 8.242,
+      "Neural network bias %": -0.14,
+      "SVR MAE $": 11590.206,
+      "SVR MAPE %": 9.223,
+      "SVR bias %": 1.321,
+      "Linear regression MAE $": 12282.784,
+      "Linear regression MAPE %": 9.788,
+      "Linear regression bias %": -1.194
+    },
+    "$140\u2013190k": {
+      "houses": 96,
+      "Neural network MAE $": 17597.942,
+      "Neural network MAPE %": 10.795,
+      "Neural network bias %": 1.693,
+      "SVR MAE $": 18181.036,
+      "SVR MAPE %": 11.09,
+      "SVR bias %": 3.768,
+      "Linear regression MAE $": 19205.87,
+      "Linear regression MAPE %": 11.721,
+      "Linear regression bias %": 2.871
+    },
+    "$190\u2013250k": {
+      "houses": 53,
+      "Neural network MAE $": 20849.586,
+      "Neural network MAPE %": 9.227,
+      "Neural network bias %": -2.133,
+      "SVR MAE $": 17430.85,
+      "SVR MAPE %": 7.721,
+      "SVR bias %": -2.472,
+      "Linear regression MAE $": 18746.819,
+      "Linear regression MAPE %": 8.291,
+      "Linear regression bias %": -1.827
+    },
+    "> $250k": {
+      "houses": 33,
+      "Neural network MAE $": 30067.081,
+      "Neural network MAPE %": 8.588,
+      "Neural network bias %": -2.95,
+      "SVR MAE $": 41183.15,
+      "SVR MAPE %": 11.09,
+      "SVR bias %": -9.487,
+      "Linear regression MAE $": 36426.295,
+      "Linear regression MAPE %": 9.904,
+      "Linear regression bias %": -6.769
+    }
+  },
+  "by_age": {
+    "0\u201320 years": {
+      "houses": 104,
+      "Neural network MAE $": 19880.95,
+      "Neural network MAPE %": 8.659,
+      "Neural network bias %": 2.227,
+      "SVR MAE $": 20735.976,
+      "SVR MAPE %": 8.668,
+      "SVR bias %": 1.182,
+      "Linear regression MAE $": 20646.945,
+      "Linear regression MAPE %": 8.812,
+      "Linear regression bias %": 2.071
+    },
+    "21\u201350 years": {
+      "houses": 84,
+      "Neural network MAE $": 13685.363,
+      "Neural network MAPE %": 9.065,
+      "Neural network bias %": 1.412,
+      "SVR MAE $": 14525.98,
+      "SVR MAPE %": 9.552,
+      "SVR bias %": 2.54,
+      "Linear regression MAE $": 15514.607,
+      "Linear regression MAPE %": 10.451,
+      "Linear regression bias %": 0.846
+    },
+    "> 50 years": {
+      "houses": 101,
+      "Neural network MAE $": 18960.703,
+      "Neural network MAPE %": 15.153,
+      "Neural network bias %": 1.936,
+      "SVR MAE $": 20902.947,
+      "SVR MAPE %": 16.082,
+      "SVR bias %": 3.08,
+      "Linear regression MAE $": 20539.667,
+      "Linear regression MAPE %": 15.697,
+      "Linear regression bias %": 0.706
+    }
+  },
+  "by_quality": {
+    "Low (1\u20134)": {
+      "houses": 26,
+      "Neural network MAE $": 12121.871,
+      "Neural network MAPE %": 16.069,
+      "Neural network bias %": 5.01,
+      "SVR MAE $": 13014.565,
+      "SVR MAPE %": 17.04,
+      "SVR bias %": 6.123,
+      "Linear regression MAE $": 14160.068,
+      "Linear regression MAPE %": 17.6,
+      "Linear regression bias %": 1.591
+    },
+    "Average (5\u20136)": {
+      "houses": 158,
+      "Neural network MAE $": 14882.657,
+      "Neural network MAPE %": 10.884,
+      "Neural network bias %": 0.609,
+      "SVR MAE $": 15208.746,
+      "SVR MAPE %": 11.271,
+      "SVR bias %": 2.147,
+      "Linear regression MAE $": 15722.398,
+      "Linear regression MAPE %": 11.496,
+      "Linear regression bias %": 0.16
+    },
+    "High (7\u201310)": {
+      "houses": 105,
+      "Neural network MAE $": 23481.827,
+      "Neural network MAPE %": 10.049,
+      "Neural network bias %": 3.04,
+      "SVR MAE $": 26157.724,
+      "SVR MAPE %": 10.516,
+      "SVR bias %": 1.419,
+      "Linear regression MAE $": 25454.429,
+      "Linear regression MAPE %": 10.531,
+      "Linear regression bias %": 2.771
+    }
+  },
+  "share_error_above_20pct": 0.11764705882352941,
+  "permutation_importance": {
+    "OverallQuality": 13020.0,
+    "TotalSF": 9686.0,
+    "GrLivArea": 7698.0,
+    "HouseAge": 5049.0,
+    "LotArea": 4698.0,
+    "TotalBedroom": 1663.0,
+    "GarageCars": 1544.0,
+    "HasBasement": 137.0,
+    "TotalBath": -15.0
+  },
+  "sanity_inside_range": {
+    "GrLivArea": "always rises",
+    "OverallQuality": "always rises",
+    "YearBuilt": "always rises"
+  },
+  "interval": {
+    "0.8": {
+      "low_pct": -0.14748076941742413,
+      "high_pct": 0.17682790581404725,
+      "test_coverage": 0.8027681660899654
+    },
+    "0.9": {
+      "low_pct": -0.19539776350992624,
+      "high_pct": 0.25224871024095613,
+      "test_coverage": 0.8961937716262975
+    }
+  },
+  "class_mistakes": {
+    "ID3": {
+      "wrong houses": 60,
+      "wrong within $15k of a boundary": 0.7333333333333333,
+      "all test houses within $15k of a boundary": 0.39100346020761245,
+      "Low <-> High mix-ups": 2
+    },
+    "Gaussian NB": {
+      "wrong houses": 73,
+      "wrong within $15k of a boundary": 0.684931506849315,
+      "all test houses within $15k of a boundary": 0.39100346020761245,
+      "Low <-> High mix-ups": 3
+    },
+    "SVM": {
+      "wrong houses": 65,
+      "wrong within $15k of a boundary": 0.7384615384615385,
+      "all test houses within $15k of a boundary": 0.39100346020761245,
+      "Low <-> High mix-ups": 0
+    },
+    "Neural network": {
+      "wrong houses": 62,
+      "wrong within $15k of a boundary": 0.7903225806451613,
+      "all test houses within $15k of a boundary": 0.39100346020761245,
+      "Low <-> High mix-ups": 1
+    }
+  }
+}
