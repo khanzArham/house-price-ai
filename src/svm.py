@@ -39,14 +39,18 @@ def title(text):
 
 
 class SVMPreparer:
+    """log(1 + x) for skewed features + standard scaling. Everything is learned from TRAIN.
+    Means and standard deviations are stored as plain floats (not pandas objects), so the
+    saved models load with any pandas version."""
+
     def fit(self, train):
         skew = train[SVM_FEATURES].skew()
         self.skewness = {f: float(skew[f]) for f in SVM_FEATURES}
         self.log_features = [f for f in SVM_FEATURES
                              if f not in BINARY_FEATURES and abs(skew[f]) > SKEW_LIMIT]
         logged = self._log(train)
-        self.mean = logged.mean()
-        self.std = logged.std(ddof=0)
+        self.mean = {f: float(v) for f, v in logged.mean().items()}
+        self.std = {f: float(v) for f, v in logged.std(ddof=0).items()}
         return self
 
     def _log(self, data):
@@ -56,7 +60,9 @@ class SVMPreparer:
         return out
 
     def transform(self, data):
-        return ((self._log(data) - self.mean) / self.std).values
+        mu = np.array([self.mean[f] for f in SVM_FEATURES])
+        sd = np.array([self.std[f] for f in SVM_FEATURES])
+        return (self._log(data).values - mu) / sd
 
     def logged(self, data):
         return self._log(data)

@@ -1,6 +1,9 @@
-numpy>=1.26
-pandas>=2.1
-scikit-learn>=1.4
-matplotlib>=3.8
+# App + notebooks. TensorFlow (Keras part of notebook 02 only) is not listed on purpose:
+# the deployed app uses the from-scratch NumPy network. Google Colab already has TensorFlow.
+numpy>=2.0
+pandas>=2.2
+scikit-learn==1.9.1    # the saved models (models/*.joblib) were created with this version
 joblib>=1.3
-streamlit>=1.35
+matplotlib>=3.8
+altair>=5
+streamlit>=1.40

@@ -38,26 +38,42 @@ house-price-ai/
 │   └── 03_error_analysis.ipynb       where the models go wrong, bias checks, sanity checks, honest price range
 ├── models/                           trained models used by the app
 ├── figures/                          charts produced by the notebooks
-├── app/                              Streamlit web app
+├── app/streamlit_app.py              Streamlit web app (uses the saved models, trains nothing)
 └── requirements.txt
 ```
 
 ## How to run
 
-**Locally**
+**Notebooks (locally)**
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook notebooks/01_classical_ml.ipynb     # Run All
 pip install tensorflow                               # only needed for the Keras part of notebook 02
 jupyter notebook notebooks/02_neural_network.ipynb
+jupyter notebook notebooks/03_error_analysis.ipynb
 ```
 
-TensorFlow is not in `requirements.txt` on purpose: the app uses the from-scratch (NumPy) network,
-so the deployed app stays small. Google Colab already has TensorFlow.
+**Google Colab:** open a notebook from GitHub (File → Open notebook → GitHub) and choose Runtime → Run all.
+The first cell clones this repository automatically. Colab already has TensorFlow.
 
-**Google Colab:** open the notebook from GitHub (File → Open notebook → GitHub) and choose Runtime → Run all.
-The first cell clones this repository automatically (edit `REPO_URL` if the repository name is different).
+**Web app (locally)**
+
+```bash
+pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+The app loads the trained models from `models/` (saved with scikit-learn 1.9.1). It offers:
+* **Predict:** 8 inputs with example houses, the estimated price with an 80% range, the price class with
+  probabilities, warnings for unusual or out-of-range inputs, and "Why this price?" (how each detail moves the
+  price compared with a typical Ames house).
+* **Compare models:** what ID3, both Naive Bayes models, SVM and the neural network say about the same house,
+  including the ID3 decision path.
+* **About:** data, test results and limitations.
+
+**Deploy (Streamlit Community Cloud, free):** share.streamlit.io → *Create app* → this repository, branch `main`,
+main file `app/streamlit_app.py` → Advanced settings → Python 3.12 → *Deploy*.
 
 ## Results (test set, 289 houses)
 
@@ -89,7 +105,8 @@ Settings of every model were chosen on the validation set; the test set was used
 - [x] Shared data pipeline and classical ML models (ID3, Naive Bayes, SVM, SVR)
 - [x] Neural network (from scratch + Keras) and comparison
 - [x] Error analysis and responsible-AI checks
-- [ ] Streamlit app and deployment
+- [x] Streamlit app
+- [ ] Deployment (Streamlit Community Cloud)
 
 ## Libraries
 
