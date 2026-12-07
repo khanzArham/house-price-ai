@@ -30,9 +30,11 @@ house-price-ai/
 │   ├── metrics.py                    accuracy, confusion matrix, precision / recall / F1, RMSE / MAE / R²
 │   ├── id3.py                        ID3 decision tree (from scratch)
 │   ├── naive_bayes.py                Categorical + Gaussian Naive Bayes (from scratch)
-│   └── svm.py                        linear SVM (from scratch), kernel SVM, SVR
+│   ├── svm.py                        linear SVM (from scratch), kernel SVM, SVR
+│   └── nn.py                         neural network (from scratch): backprop, momentum, L2, early stopping
 ├── notebooks/
-│   └── 01_classical_ml.ipynb         ID3 + Naive Bayes + SVM, comparison, saves the models
+│   ├── 01_classical_ml.ipynb         ID3 + Naive Bayes + SVM, comparison, saves the models
+│   └── 02_neural_network.ipynb       neural network (from scratch + Keras) vs baselines and classical models
 ├── models/                           trained models used by the app
 ├── figures/                          charts produced by the notebooks
 ├── app/                              Streamlit web app
@@ -46,34 +48,51 @@ house-price-ai/
 ```bash
 pip install -r requirements.txt
 jupyter notebook notebooks/01_classical_ml.ipynb     # Run All
+pip install tensorflow                               # only needed for the Keras part of notebook 02
+jupyter notebook notebooks/02_neural_network.ipynb
 ```
+
+TensorFlow is not in `requirements.txt` on purpose: the app uses the from-scratch (NumPy) network,
+so the deployed app stays small. Google Colab already has TensorFlow.
 
 **Google Colab:** open the notebook from GitHub (File → Open notebook → GitHub) and choose Runtime → Run all.
 The first cell clones this repository automatically (edit `REPO_URL` if the repository name is different).
 
-## Results so far (test set, 289 houses)
+## Results (test set, 289 houses)
+
+**Price in dollars**
+
+| Model | RMSE | MAE | R² |
+|---|---|---|---|
+| Average price (baseline) | $74,766 | $56,028 | 0.00 |
+| Linear regression | $28,187 | $19,118 | 0.858 |
+| SVR | $29,043 | $18,989 | 0.849 |
+| **Neural network (from scratch)** | **$26,132** | **$17,759** | **0.878** |
+| Neural network (Keras, same network) | $27,416 | $18,409 | 0.865 |
+
+**Price class (Low / Medium / High)**
 
 | Model | Test accuracy | Macro F1 |
 |---|---|---|
 | ID3 decision tree | 0.792 | 0.790 |
 | Categorical Naive Bayes | 0.740 | 0.728 |
 | Gaussian Naive Bayes | 0.747 | 0.743 |
-| Linear SVM (from scratch) | 0.772 | 0.766 |
 | SVM (linear, C = 1) | 0.775 | 0.770 |
-| SVR, price in dollars | R² 0.849, MAE $18,989 | |
+| Neural network (from scratch) | 0.785 | 0.777 |
+| Neural network (Keras, same network) | 0.789 | 0.787 |
 
 Settings of every model were chosen on the validation set; the test set was used once.
 
 ## Status
 
 - [x] Shared data pipeline and classical ML models (ID3, Naive Bayes, SVM, SVR)
-- [ ] Neural network (from scratch + Keras) and comparison
+- [x] Neural network (from scratch + Keras) and comparison
 - [ ] Error analysis and responsible-AI checks
 - [ ] Streamlit app and deployment
 
 ## Libraries
 
-NumPy, pandas, scikit-learn, Matplotlib, joblib, Streamlit.
+NumPy, pandas, scikit-learn, Matplotlib, joblib, TensorFlow / Keras, Streamlit.
 
 ## Use of AI tools
 
