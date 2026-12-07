@@ -1,0 +1,102 @@
+{
+  "cuts": {
+    "low_cut": 140000.0,
+    "high_cut": 190000.0,
+    "train_counts": {
+      "Low": 298,
+      "Medium": 286,
+      "High": 283
+    }
+  },
+  "clean_log": {
+    "rows_start": 1450,
+    "junk_columns": [
+      "Unnamed: 3",
+      "Unnamed: 6",
+      "Unnamed: 11"
+    ],
+    "missing": 0,
+    "duplicates": 0,
+    "zero_rooms_ids": [
+      189,
+      190,
+      376,
+      598,
+      917
+    ],
+    "bad_floor": 0,
+    "negative": 0,
+    "big_houses": 0,
+    "lotarea_max": 215245,
+    "rows_end": 1445
+  },
+  "results": {
+    "ID3": {
+      "train_acc": 0.798154555940023,
+      "val_acc": 0.8027681660899654,
+      "test_acc": 0.7923875432525952,
+      "macro_f1": 0.790079079798706
+    },
+    "Categorical NB": {
+      "train_acc": 0.7716262975778547,
+      "val_acc": 0.8166089965397924,
+      "test_acc": 0.740484429065744,
+      "macro_f1": 0.7282647151928199
+    },
+    "Gaussian NB": {
+      "train_acc": 0.7958477508650519,
+      "val_acc": 0.8304498269896193,
+      "test_acc": 0.7474048442906575,
+      "macro_f1": 0.7430275116080702
+    },
+    "Linear SVM (scratch)": {
+      "train_acc": 0.8269896193771626,
+      "val_acc": 0.8546712802768166,
+      "test_acc": 0.7716262975778547,
+      "macro_f1": 0.7664135678773345
+    },
+    "SVM (final)": {
+      "train_acc": 0.8246828143021915,
+      "val_acc": 0.8546712802768166,
+      "test_acc": 0.7750865051903114,
+      "macro_f1": 0.7702486736546929
+    },
+    "SVR (price)": {
+      "rmse": 29043.433632034987,
+      "mae": 18989.34763312506,
+      "r2": 0.84886962437686,
+      "rmse_log": 0.1562063604621326,
+      "class_acc": 0.7612456747404844,
+      "setting": {
+        "kernel": "linear",
+        "C": 1,
+        "epsilon": 0.05
+      }
+    }
+  },
+  "id3_setting": {
+    "max_depth": 5,
+    "min_size": 20
+  },
+  "nb_setting": {
+    "categorical": {
+      "bins": 5,
+      "k": 4,
+      "features": [
+        "OverallQuality",
+        "TotalSF",
+        "HouseAge",
+        "TotalBath"
+      ]
+    },
+    "gaussian": {
+      "k": 3,
+      "features": [
+        "OverallQuality",
+        "TotalSF",
+        "HouseAge"
+      ]
+    }
+  },
+  "svm_setting": "linear, C=1"
+}
